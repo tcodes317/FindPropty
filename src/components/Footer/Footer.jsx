@@ -6,7 +6,7 @@ import instagram from "./../../assets/instagram.png";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#0B5B6B] text-white pt-16 pb-10 px-4 max-w-[344px] mx-auto">
+    <footer className="w-full bg-[#0B5B6B] text-white pt-16 pb-10 px-4 mx-auto">
       {/* Newsletter */}
       <div className="-mt-21 mb-10">
         <div className="bg-white p-1 space-x-2 rounded-lg px-2 shadow-md flex overflow-hidden h-12">

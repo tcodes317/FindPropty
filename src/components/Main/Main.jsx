@@ -20,6 +20,13 @@ import {
 import g from "./../../assets/back_.png";
 import fit from "./../../assets/fittings.png";
 import avt from "./../../assets/avatar.png";
+import df from "./../../assets/df.png";
+import fd from "./../../assets/Middlemen.png";
+import mg from "./../../assets/meg.png";
+import vf from "./../../assets/vf.png";
+import po from "./../../assets/po.png";
+import hh from "./../../assets/home-activity.png";
+import hhh from "./../../assets/store.png";
 
 const properties = Array(8).fill({
   price: "$2,250",
@@ -34,14 +41,37 @@ export default function Main() {
 
   const sliderRef = useRef(null);
 
-  const screenWidth = 338;
+  // Galaxy Z Fold 5
+  // const screenWidth = 338;
+
+  // const scrollLeft = () => {
+  //   sliderRef.current.scrollBy({ left: -screenWidth, behavior: "smooth" });
+  // };
+
+  // const scrollRight = () => {
+  //   sliderRef.current.scrollBy({ left: screenWidth, behavior: "smooth" });
+  // };
+
+  let screenWidth;
+
+  if (window.innerWidth <= 344) {
+    screenWidth = 338;
+  } else if (window.innerWidth <= 768) {
+    screenWidth = 650;
+  }
 
   const scrollLeft = () => {
-    sliderRef.current.scrollBy({ left: -screenWidth, behavior: "smooth" });
+    sliderRef.current.scrollBy({
+      left: -screenWidth,
+      behavior: "smooth",
+    });
   };
 
   const scrollRight = () => {
-    sliderRef.current.scrollBy({ left: screenWidth, behavior: "smooth" });
+    sliderRef.current.scrollBy({
+      left: screenWidth,
+      behavior: "smooth",
+    });
   };
 
   const reviews = new Array(6).fill(0).map((_, i) => ({
@@ -61,19 +91,29 @@ export default function Main() {
 
           <div className="absolute top-0 left-0 w-full h-full bg-black/40"></div>
 
-          <div className="absolute top-1/2 -translate-y-1/2 px-6 text-white">
-            <h1 className="text-3xl font-bold leading-tight">
+          <div className="absolute md:text-center md:w-full top-1/2 -translate-y-1/2 px-6 text-white">
+            <h1 className="text-3xl md:text-4xl font-bold leading-tight">
               Find the right Property <br /> for your need
             </h1>
-            <p className="mt-3 text-sm opacity-90">
-              Buy, sell and rent your real estate <br /> property with zero
-              hassle
+            <p className="mt-3 text-sm opacity-90 md:w-full">
+              Buy, sell and rent your real estate <br className="md:hidden" />{" "}
+              property with zero hassle
             </p>
           </div>
         </div>
 
-        <div className="w-full px-4 -mt-10 relative z-10">
-          <div className="bg-white shadow-xl rounded-2xl flex items-center p-2 gap-2">
+        <div className="w-full md:w-[480px] md:mx-auto px-4 -mt-10 relative z-10">
+          <div className="bg-white shadow-xl relative rounded-2xl flex items-center p-2 gap-2">
+            <div className="flex border-1 md:border-1 absolute top-12 bg-white flex-col p-4 space-y-2 mt-2 rounded-lg items-center px-3 hidden md:p-0 md:flex md:relative md:items-center md:space-x-2 md:top-0 md:border-none md:flex-row">
+              <div className="p-2 flex items-center space-x-2 whitespace-nowrap bg-[#C5F1FD] rounded-lg w-full md:!w-auto">
+                <img src={hh} alt="" />
+                <span>For Sale</span>
+              </div>
+              <div className="p-2 flex items-center rounded-lg space-x-2 whitespace-nowrap border-1 border-[#C5F1FD]">
+                <img src={hhh} alt="" />
+                <span>For Rent</span>
+              </div>
+            </div>
             <div className="flex items-center gap-2 flex-1 border border-[#98E4F9] rounded-xl px-3 py-2">
               <ChevronDown size={20} className="text-gray-500" />
               <input
@@ -91,23 +131,22 @@ export default function Main() {
           </div>
         </div>
 
-        <h2 className="text-xl font-bold mt-6 mb-6 px-4">
+        <h2 className="text-xl md:pl-12 font-bold mt-6 mb-6 px-4">
           Featured Properties For Sale
         </h2>
 
-        <div className="relative w-full">
+        <div className="relative w-full md:w-[660px] md:mx-auto">
           <div
             ref={sliderRef}
-            className="
+            className="w-[344px] mx-auto
             flex 
             gap-4 
             overflow-x-auto 
             scroll-smooth 
             no-scrollbar 
             pb-4 
-            px-3
+            px-3 md:w-full
           "
-            style={{ width: "344px" }}
           >
             {properties.map((p, index) => (
               <div
@@ -118,7 +157,7 @@ export default function Main() {
                 bg-white 
                 rounded-xl 
                 shadow 
-                border 
+                border md:min-w-[310px]
                 overflow-hidden
               "
               >
@@ -224,11 +263,14 @@ export default function Main() {
         </div>
       </div>
 
-      <div className="w-[344px] mx-auto bg-[#004E64] min-h-screen text-white px-4 py-6">
+      <div className="mx-auto bg-[#004E64] min-h-screen text-white px-4 py-6">
         <h2 className="text-2xl font-bold mb-6">Why Choose Us</h2>
 
-        <div className="bg-[#146278] rounded-2xl p-5 mb-5">
-          <Hand size={42} className="text-teal-200 mb-3" />
+        <div className="bg-[#146278] space-y-3 rounded-2xl p-5 mb-5">
+          {/* <Hand size={42} className="text-teal-200 mb-3" /> */}
+          <div className="border-1 flex items-center justify-center p-4 flex items-center bg-[#004E64] border-[#328096] w-[100px] flex items-center justify-center h-[100px] rounded-lg">
+            <img src={df} alt="" className="" />
+          </div>
           <h3 className="text-lg font-semibold mb-1">
             Zero Stress House Hunting
           </h3>
@@ -238,8 +280,10 @@ export default function Main() {
           </p>
         </div>
 
-        <div className="bg-[#146278] rounded-2xl p-5 mb-5">
-          <Users size={42} className="text-teal-200 mb-3" />
+        <div className="bg-[#146278] rounded-2xl p-5 mb-5 space-y-3">
+          <div className="border-1 flex items-center justify-center p-4 flex items-center bg-[#004E64] border-[#328096] w-[100px] flex items-center justify-center h-[100px] rounded-lg">
+            <img src={fd} alt="" className="" />
+          </div>
           <h3 className="text-lg font-semibold mb-1">No Middlemen</h3>
           <p className="text-sm text-gray-200 leading-relaxed">
             We have eliminated intermediaries, granting you more control for
@@ -247,8 +291,10 @@ export default function Main() {
           </p>
         </div>
 
-        <div className="bg-[#146278] rounded-2xl p-5 mb-5">
-          <MessageCircle size={42} className="text-teal-200 mb-3" />
+        <div className="bg-[#146278] space-y-3 rounded-2xl p-5 mb-5">
+          <div className="border-1 flex items-center justify-center p-4 flex items-center bg-[#004E64] border-[#328096] w-[100px] flex items-center justify-center h-[100px] rounded-lg">
+            <img src={mg} alt="" className="" />
+          </div>
           <h3 className="text-lg font-semibold mb-1">Direct Communication</h3>
           <p className="text-sm text-gray-200 leading-relaxed">
             We enable you to have direct communication with landlords for
@@ -256,8 +302,10 @@ export default function Main() {
           </p>
         </div>
 
-        <div className="bg-[#146278] rounded-2xl p-5 mb-5">
-          <ClipboardCheck size={42} className="text-teal-200 mb-3" />
+        <div className="bg-[#146278] space-y-3 rounded-2xl p-5 mb-5">
+          <div className="border-1 flex items-center justify-center p-4 bg-[#004E64] border-[#328096] w-[100px] h-[100px] rounded-lg">
+            <img src={vf} alt="" className="" />
+          </div>
           <h3 className="text-lg font-semibold mb-1">Verified Listings</h3>
           <p className="text-sm text-gray-200 leading-relaxed">
             Browse with confidence — Linked Bricks verifies all listings for
@@ -265,8 +313,10 @@ export default function Main() {
           </p>
         </div>
 
-        <div className="bg-[#146278] rounded-2xl p-5">
-          <Headset size={42} className="text-teal-200 mb-3" />
+        <div className="bg-[#146278] space-y-3 rounded-2xl p-5">
+          <div className="border-1 flex items-center justify-center p-4 bg-[#004E64] border-[#328096] w-[100px] h-[100px] rounded-lg">
+            <img src={po} alt="" className="" />
+          </div>
           <h3 className="text-lg font-semibold mb-1">
             Dedicated Customer Support
           </h3>
@@ -277,7 +327,7 @@ export default function Main() {
         </div>
       </div>
 
-      <div className="w-full my-18 max-w-[344px] mx-auto bg-[#F1FAFF] p-4 font-sans">
+      <div className="w-full my-18 mx-auto bg-[#F1FAFF] p-4 font-sans">
         <div className="flex justify-between items-center mb-4">
           <div>
             <h2 className="text-[20px] font-semibold m-0">Customer Reviews</h2>
