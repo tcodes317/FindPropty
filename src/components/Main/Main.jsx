@@ -41,23 +41,16 @@ export default function Main() {
 
   const sliderRef = useRef(null);
 
-  // Galaxy Z Fold 5
-  // const screenWidth = 338;
-
-  // const scrollLeft = () => {
-  //   sliderRef.current.scrollBy({ left: -screenWidth, behavior: "smooth" });
-  // };
-
-  // const scrollRight = () => {
-  //   sliderRef.current.scrollBy({ left: screenWidth, behavior: "smooth" });
-  // };
-
   let screenWidth;
 
   if (window.innerWidth <= 344) {
-    screenWidth = 338;
+    screenWidth = 340;
+  } else if (window.innerWidth <= 412) {
+    screenWidth = 340;
   } else if (window.innerWidth <= 768) {
-    screenWidth = 650;
+    screenWidth = 648;
+  } else if (window.innerWidth <= 820) {
+    screenWidth = 335;
   }
 
   const scrollLeft = () => {
@@ -85,7 +78,7 @@ export default function Main() {
 
   return (
     <>
-      <div className="w-full min-h-screen bg-white">
+      <div className="w-full bg-white">
         <div className="relative w-full">
           <img src={g} className="w-full h-[300px] object-cover" />
 
@@ -131,11 +124,11 @@ export default function Main() {
           </div>
         </div>
 
-        <h2 className="text-xl md:pl-12 font-bold mt-6 mb-6 px-4">
+        <h2 className="text-xl md:pl-12 font-bold mt-6 mb-6 px-4 min-[820px]:ml-0">
           Featured Properties For Sale
         </h2>
 
-        <div className="relative w-full md:w-[660px] md:mx-auto">
+        <div className="relative w-full md:w-[660px] min-[820px]:mb-14 md:mx-auto min-[820px]:!mx-0 min-[820px]:!px-5 min-[820px]:!w-[100%]">
           <div
             ref={sliderRef}
             className="w-[344px] mx-auto
@@ -221,129 +214,124 @@ export default function Main() {
         </div>
       </div>
 
-      <div className="w-[344px] my-12 mt-18 mx-auto flex justify-center">
-        <div
-          className="
-          w-[344px]
-          bg-white 
-          rounded-2xl 
-          shadow 
-          p-6 
-          flex 
-          flex-wrap 
-          justify-between 
-          gap-y-6
-        "
-        >
-          <div className="w-[48%] text-center">
-            <h3 className="text-[#0B7E7E] text-xl font-bold">13,000+</h3>
-            <p className="text-gray-600 text-sm">Properties Listed</p>
+      <div className="w-[344px] mt-3 md:!mt-0 mb-18 mx-auto flex justify-center md:w-full">
+        <div className="md:flex shadow-lg md:w-[670px] md:mx-auto p-4 mx-4 rounded-xl mt-12 md:!mt-0 gap-y-8 md:items-center space-x-4 flex flex-wrap justify-center">
+          <div className="md:text-center space-y-2">
+            <h1 className="font-bold md:text-3xl text-xl text-[#098895]">
+              13,000+
+            </h1>
+            <p className="text-sm md:text-lg">Properties Listed</p>
           </div>
 
-          <div className="w-px h-12 bg-gray-300"></div>
+          <div className="w-[2px] h-[80px] bg-[#098895]"></div>
 
-          <div className="w-[48%] text-center">
-            <h3 className="text-[#0B7E7E] text-xl font-bold">8,782+</h3>
-            <p className="text-gray-600 text-sm">Property Sales</p>
+          <div className="md:text-center space-y-2 md:space-y-2">
+            <h1 className="font-bold md:text-3xl text-[#098895] text-xl">
+              8,782+
+            </h1>
+            <p className="text-sm md:text-lg">Property Sales</p>
           </div>
+          <div className="w-[2px] h-[80px] bg-[#098895] hidden md:!block"></div>
 
-          <div className="w-full h-px bg-gray-200"></div>
-
-          <div className="w-[48%] text-center">
-            <h3 className="text-[#0B7E7E] text-xl font-bold">5,014+</h3>
-            <p className="text-gray-600 text-sm">Property Rented</p>
+          <div className="md:text-center md:space-y-2 space-y-2">
+            <h1 className="md:text-3xl text-xl font-bold text-[#098895]">
+              5,014+
+            </h1>
+            <p className="text-sm md:text-lg">Property Rented</p>
           </div>
-
-          <div className="w-px h-12 bg-gray-300"></div>
-
-          <div className="w-[48%] text-center">
-            <h3 className="text-[#0B7E7E] text-xl font-bold">95.7%</h3>
-            <p className="text-gray-600 text-sm">Satisfied Clients</p>
+          <div className="w-[2px] h-[80px] bg-[#098895]"></div>
+          <div className="md:text-center space-y-2 md:space-y-2">
+            <h1 className="font-bold md:text-3xl text-xl text-[#098895]">
+              95.7%
+            </h1>
+            <p className="text-sm md:text-lg">Satisfied Clients</p>
           </div>
         </div>
       </div>
 
-      <div className="mx-auto bg-[#004E64] min-h-screen text-white px-4 py-6">
+      <div className="mx-auto bg-[#004E64] text-white px-4 py-6">
         <h2 className="text-2xl font-bold mb-6">Why Choose Us</h2>
-
-        <div className="bg-[#146278] space-y-3 rounded-2xl p-5 mb-5">
-          {/* <Hand size={42} className="text-teal-200 mb-3" /> */}
-          <div className="border-1 flex items-center justify-center p-4 flex items-center bg-[#004E64] border-[#328096] w-[100px] flex items-center justify-center h-[100px] rounded-lg">
-            <img src={df} alt="" className="" />
+        <div className="md:grid md:grid-cols-3 md:gap-4 md:grid-rows-2">
+          <div className="bg-[#146278] space-y-3 rounded-2xl p-5 mb-5">
+            {/* <Hand size={42} className="text-teal-200 mb-3" /> */}
+            <div className="border-1 flex items-center justify-center p-4 flex items-center bg-[#004E64] border-[#328096] w-[100px] flex items-center justify-center h-[100px] rounded-lg">
+              <img src={df} alt="" className="" />
+            </div>
+            <h3 className="text-lg font-semibold mb-1">
+              Zero Stress House Hunting
+            </h3>
+            <p className="text-sm text-gray-200 leading-relaxed">
+              Say goodbye to tedious property searches. Our intuitive platform
+              allows effortless filtering for hassle-free results.
+            </p>
           </div>
-          <h3 className="text-lg font-semibold mb-1">
-            Zero Stress House Hunting
-          </h3>
-          <p className="text-sm text-gray-200 leading-relaxed">
-            Say goodbye to tedious property searches. Our intuitive platform
-            allows effortless filtering for hassle-free results.
-          </p>
-        </div>
 
-        <div className="bg-[#146278] rounded-2xl p-5 mb-5 space-y-3">
-          <div className="border-1 flex items-center justify-center p-4 flex items-center bg-[#004E64] border-[#328096] w-[100px] flex items-center justify-center h-[100px] rounded-lg">
-            <img src={fd} alt="" className="" />
+          <div className="bg-[#146278] rounded-2xl p-5 mb-5 space-y-3">
+            <div className="border-1 flex items-center justify-center p-4 flex items-center bg-[#004E64] border-[#328096] w-[100px] flex items-center justify-center h-[100px] rounded-lg">
+              <img src={fd} alt="" className="" />
+            </div>
+            <h3 className="text-lg font-semibold mb-1">No Middlemen</h3>
+            <p className="text-sm text-gray-200 leading-relaxed">
+              We have eliminated intermediaries, granting you more control for
+              faster, direct real estate interactions and decisions.
+            </p>
           </div>
-          <h3 className="text-lg font-semibold mb-1">No Middlemen</h3>
-          <p className="text-sm text-gray-200 leading-relaxed">
-            We have eliminated intermediaries, granting you more control for
-            faster, direct real estate interactions and decisions.
-          </p>
-        </div>
 
-        <div className="bg-[#146278] space-y-3 rounded-2xl p-5 mb-5">
-          <div className="border-1 flex items-center justify-center p-4 flex items-center bg-[#004E64] border-[#328096] w-[100px] flex items-center justify-center h-[100px] rounded-lg">
-            <img src={mg} alt="" className="" />
+          <div className="bg-[#146278] space-y-3 rounded-2xl p-5 mb-5 md:row-span-2 md:flex md:items-start md:justify-center md:flex-col">
+            <div className="border-1 flex items-center justify-center p-4 flex items-center bg-[#004E64] border-[#328096] w-[100px] flex items-center justify-center h-[100px] rounded-lg">
+              <img src={mg} alt="" className="" />
+            </div>
+            <h3 className="text-lg font-semibold mb-1">Direct Communication</h3>
+            <p className="text-sm text-gray-200 leading-relaxed">
+              We enable you to have direct communication with landlords for
+              questions, negotiations, and transparent experiences.
+            </p>
           </div>
-          <h3 className="text-lg font-semibold mb-1">Direct Communication</h3>
-          <p className="text-sm text-gray-200 leading-relaxed">
-            We enable you to have direct communication with landlords for
-            questions, negotiations, and transparent experiences.
-          </p>
-        </div>
 
-        <div className="bg-[#146278] space-y-3 rounded-2xl p-5 mb-5">
-          <div className="border-1 flex items-center justify-center p-4 bg-[#004E64] border-[#328096] w-[100px] h-[100px] rounded-lg">
-            <img src={vf} alt="" className="" />
+          <div className="bg-[#146278] space-y-3 rounded-2xl p-5 mb-5">
+            <div className="border-1 flex items-center justify-center p-4 bg-[#004E64] border-[#328096] w-[100px] h-[100px] rounded-lg">
+              <img src={vf} alt="" className="" />
+            </div>
+            <h3 className="text-lg font-semibold mb-1">Verified Listings</h3>
+            <p className="text-sm text-gray-200 leading-relaxed">
+              Browse with confidence — Linked Bricks verifies all listings for
+              your safety and quality assurance.
+            </p>
           </div>
-          <h3 className="text-lg font-semibold mb-1">Verified Listings</h3>
-          <p className="text-sm text-gray-200 leading-relaxed">
-            Browse with confidence — Linked Bricks verifies all listings for
-            your safety and quality assurance.
-          </p>
-        </div>
 
-        <div className="bg-[#146278] space-y-3 rounded-2xl p-5">
-          <div className="border-1 flex items-center justify-center p-4 bg-[#004E64] border-[#328096] w-[100px] h-[100px] rounded-lg">
-            <img src={po} alt="" className="" />
+          <div className="bg-[#146278] space-y-3 rounded-2xl p-5 mb-5">
+            <div className="border-1 flex items-center justify-center p-4 bg-[#004E64] border-[#328096] w-[100px] h-[100px] rounded-lg">
+              <img src={po} alt="" className="" />
+            </div>
+            <h3 className="text-lg font-semibold mb-1">
+              Dedicated Customer Support
+            </h3>
+            <p className="text-sm text-gray-200 leading-relaxed">
+              Our dedicated customer support team is ready to assist you at
+              every step of your property search journey.
+            </p>
           </div>
-          <h3 className="text-lg font-semibold mb-1">
-            Dedicated Customer Support
-          </h3>
-          <p className="text-sm text-gray-200 leading-relaxed">
-            Our dedicated customer support team is ready to assist you at every
-            step of your property search journey.
-          </p>
         </div>
       </div>
 
       <div className="w-full my-18 mx-auto bg-[#F1FAFF] p-4 font-sans">
         <div className="flex justify-between items-center mb-4">
-          <div>
+          <div className="ml-18">
             <h2 className="text-[20px] font-semibold m-0">Customer Reviews</h2>
             <p className="text-gray-600">See what our client’s are saying</p>
           </div>
 
-          <button className="w-11 h-11 rounded-xl bg-[#00B7D4] text-white flex justify-center items-center">
-            <ArrowRight size={22} />
+          <button className="w-11 md:!w-[180px] md:space-x-2 flex items-center whitespace-nowrap h-11 rounded-xl bg-[#00B7D4] text-white flex justify-center items-center">
+            <span className="hidden md:!block">See all reviews</span>
+            <i className="fa fa-angle-right"></i>
           </button>
         </div>
 
-        <div className="flex gap-3 overflow-x-auto pb-3 hide-scrollbar">
+        <div className="flex gap-3 md:mt-8 overflow-x-auto pb-3 hide-scrollbar">
           {reviews.map((review) => (
             <div
               key={review.id}
-              className="min-w-[148px] bg-white rounded-xl p-3 shadow-md flex-shrink-0"
+              className="min-w-[148px] md:!w-[200px] md:!space-x-6 bg-white rounded-xl p-3 shadow-md flex-shrink-0"
             >
               <div className="flex items-center gap-2">
                 <img
