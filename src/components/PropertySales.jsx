@@ -8,10 +8,10 @@ import Footer from "./../components/Footer/Footer";
 function PropertySales() {
   return (
     <>
-      <div className="w-full max-w-[344px] mx-auto bg-white">
+      <div className="w-full bg-white">
         <Header />
 
-        <div className="bg-[#EFFFFF] relative p-6 shadow-md">
+        <div className="bg-[#EFFFFF] w-full relative p-6 shadow-md">
           <h1 className="text-2xl font-bold text-center mb-2">
             Properties for sale
           </h1>
@@ -19,7 +19,7 @@ function PropertySales() {
           <p className="text-center text-gray-600 mb-6">
             Search for the best houses for sale in your area.
           </p>
-          <div className="absolute flex items-center space-x-2 bg-white left-1 -bottom-8 p-2 px-">
+          <div className="absolute min-[344px]:left-1 min-[375px]:left-5 min-[414px]:left-10 flex items-center space-x-2 bg-white -bottom-8 p-2">
             <div className="flex items-center border-1 rounded-lg border-[#98E4F9]">
               <i className="fa fa-angle-down px-3"></i>
               <input

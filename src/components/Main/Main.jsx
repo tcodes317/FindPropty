@@ -27,6 +27,7 @@ import vf from "./../../assets/vf.png";
 import po from "./../../assets/po.png";
 import hh from "./../../assets/home-activity.png";
 import hhh from "./../../assets/store.png";
+import "./../../stylesheet/file.css";
 
 const properties = Array(8).fill({
   price: "$2,250",
@@ -40,6 +41,7 @@ export default function Main() {
   const [location, setLocation] = useState("");
 
   const sliderRef = useRef(null);
+  const sliderRefTwo = useRef(null);
 
   let screenWidth;
 
@@ -53,9 +55,33 @@ export default function Main() {
     screenWidth = 335;
   } else if (window.innerWidth <= 1024) {
     screenWidth = 333;
+  } else if (window.innerWidth <= 1366) {
+    screenWidth = 333;
   }
 
-  const scrollLeft = () => {
+  const left = () => {
+    alert("Left");
+
+    sliderRefTwo.current.scrollBy({
+      left: -screenWidth,
+      behavior: "smooth",
+    });
+  };
+
+  const right = () => {
+    alert("Right");
+
+    if (!sliderRefTwo.current) return;
+
+    sliderRefTwo.current.scrollBy({
+      left: screenWidth,
+      behavior: "smooth",
+    });
+  };
+
+  const scrollLefT = () => {
+    if (!sliderRef.current) return;
+
     sliderRef.current.scrollBy({
       left: -screenWidth,
       behavior: "smooth",
@@ -125,15 +151,15 @@ export default function Main() {
             </button>
           </div>
         </div>
+        <div className="min-[1024px]:relative min-[1024px]:top-14 min-[1024px]:!mb-28">
+          <h2 className="text-xl md:pl-12 font-bold mt-6 mb-6 px-4 min-[820px]:ml-0">
+            Featured Properties For Sale
+          </h2>
 
-        <h2 className="text-xl md:pl-12 font-bold mt-6 mb-6 px-4 min-[820px]:ml-0">
-          Featured Properties For Sale
-        </h2>
-
-        <div className="relative w-full md:w-[660px] min-[820px]:mb-14 md:mx-auto min-[820px]:!mx-0 min-[820px]:!px-5 min-[820px]:!w-[100%]">
-          <div
-            ref={sliderRef}
-            className="w-[344px] mx-auto
+          <div className="relative w-full md:w-[660px] min-[820px]:mb-14 md:mx-auto min-[820px]:!mx-0 min-[820px]:!px-5 min-[820px]:!w-[100%]">
+            <div
+              ref={sliderRef}
+              className="w-[344px] mx-auto
             flex 
             gap-4 
             overflow-x-auto 
@@ -142,11 +168,11 @@ export default function Main() {
             pb-4 
             px-3 md:w-full
           "
-          >
-            {properties.map((p, index) => (
-              <div
-                key={index}
-                className="
+            >
+              {properties.map((p, index) => (
+                <div
+                  key={index}
+                  className="
                 min-w-[323px] 
                 max-w-[323px] 
                 bg-white 
@@ -155,69 +181,72 @@ export default function Main() {
                 border md:min-w-[310px]
                 overflow-hidden
               "
+                >
+                  <div className="relative w-full h-52">
+                    <img src={p.image} className="w-full h-full object-cover" />
+                    <div className="absolute flex space-x-2 items-center top-3 left-0 bg-white px-3 py-1 text-sm rounded-tr-full rounded-br-full">
+                      <div className="w-[10px] h-[10px] bg-[#01B8C6] rounded-lg"></div>
+                      <div>For rent</div>
+                    </div>
+                    <button className="absolute top-3 right-3 bg-white p-1 rounded-full shadow">
+                      <Heart size={18} />
+                    </button>
+                  </div>
+
+                  <div className="p-4">
+                    <h3 className="text-2xl font-semibold">{p.price}</h3>
+                    <p className="text-sky-600 font-medium text-sm">
+                      {p.title}
+                    </p>
+                    <p className="text-gray-500 text-sm mb-3">{p.location}</p>
+
+                    <div className="flex items-center gap-4 bg-black text-white px-4 py-2 rounded-lg text-sm mb-3">
+                      <span className="flex items-center gap-1">
+                        <Bed size={15} /> 1 bed
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Bath size={15} /> 1 bath
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Armchair size={15} /> 1 chair
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-2 text-sm text-gray-600 mb-4">
+                      <Eye size={15} />
+                      {p.views} Views
+                    </div>
+
+                    <button className="bg-sky-100 w-full py-3 rounded-lg flex justify-center items-center gap-2 text-sm font-medium">
+                      View Listing
+                      <ChevronRight size={16} />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex justify-end gap-3 pr-4 pb-4">
+              <button
+                onClick={left}
+                className="p-3 rounded-xl border-2 border-[#1381A0] shadow bg-white hover:bg-gray-50"
               >
-                <div className="relative w-full h-52">
-                  <img src={p.image} className="w-full h-full object-cover" />
-                  <div className="absolute flex space-x-2 items-center top-3 left-0 bg-white px-3 py-1 text-sm rounded-tr-full rounded-br-full">
-                    <div className="w-[10px] h-[10px] bg-[#01B8C6] rounded-lg"></div>
-                    <div>For rent</div>
-                  </div>
-                  <button className="absolute top-3 right-3 bg-white p-1 rounded-full shadow">
-                    <Heart size={18} />
-                  </button>
-                </div>
+                <ChevronLeft size={30} />
+              </button>
 
-                <div className="p-4">
-                  <h3 className="text-2xl font-semibold">{p.price}</h3>
-                  <p className="text-sky-600 font-medium text-sm">{p.title}</p>
-                  <p className="text-gray-500 text-sm mb-3">{p.location}</p>
-
-                  <div className="flex items-center gap-4 bg-black text-white px-4 py-2 rounded-lg text-sm mb-3">
-                    <span className="flex items-center gap-1">
-                      <Bed size={15} /> 1 bed
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Bath size={15} /> 1 bath
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Armchair size={15} /> 1 chair
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2 text-sm text-gray-600 mb-4">
-                    <Eye size={15} />
-                    {p.views} Views
-                  </div>
-
-                  <button className="bg-sky-100 w-full py-3 rounded-lg flex justify-center items-center gap-2 text-sm font-medium">
-                    View Listing
-                    <ChevronRight size={16} />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex justify-end gap-3 pr-4 pb-4">
-            <button
-              onClick={scrollLeft}
-              className="p-3 rounded-xl border-2 border-[#1381A0] shadow bg-white hover:bg-gray-50"
-            >
-              <ChevronLeft size={30} />
-            </button>
-
-            <button
-              onClick={scrollRight}
-              className="p-3 rounded-xl border-2 border-[#1381A0] shadow bg-white hover:bg-gray-50"
-            >
-              <ChevronRight size={30} />
-            </button>
+              <button
+                onClick={right}
+                className="p-3 rounded-xl border-2 border-[#1381A0] shadow bg-white hover:bg-gray-50"
+              >
+                <ChevronRight size={30} />
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="w-[344px] md:!mt-12 mb-18 mx-auto flex justify-center min-[820px]:!my-20 md:w-full">
-        <div className="md:flex shadow-lg md:w-[670px] md:mx-auto p-4 mx-4 rounded-xl mt-12 md:!mt-0 gap-y-8 md:items-center space-x-4 flex flex-wrap justify-center">
+      <div className="w-[344px] min-[1024px]:!mt-14 md:!mt-12 mb-18 mx-auto flex justify-center min-[820px]:!my-20 md:w-full">
+        <div className="md:flex shadow-lg md:w-[670px] md:mx-auto p-4 mx-4 rounded-xl mt-12 md:!mt-0 gap-y-8 md:items-center min-[1280px]:!w-[1200px] min-[1280px]:!space-x-18 space-x-4 flex flex-wrap justify-center">
           <div className="md:text-center space-y-2">
             <h1 className="font-bold md:text-3xl text-xl text-[#098895]">
               13,000+
@@ -251,7 +280,7 @@ export default function Main() {
         </div>
       </div>
 
-      <div>
+      <div className="min-[1024px]:relative min-[1024px]:top-12">
         <h2 className="text-xl md:pl-12 font-bold mt-6 mb-6 px-4 min-[820px]:ml-0">
           Featured Properties For Sale
         </h2>
@@ -326,7 +355,7 @@ export default function Main() {
 
           <div className="flex justify-end gap-3 pr-4 pb-4">
             <button
-              onClick={scrollLeft}
+              onClick={scrollLefT}
               className="p-3 rounded-xl border-2 border-[#1381A0] shadow bg-white hover:bg-gray-50"
             >
               <ChevronLeft size={30} />
@@ -342,11 +371,11 @@ export default function Main() {
         </div>
       </div>
 
-      <div className="mx-auto bg-[#004E64] text-white px-4 py-6 mt-18">
+      <div className="mx-auto bg-[#004E64] text-white px-4 py-6 mt-18 min-[1024px]:px-18 min-[1024px]:py-20">
         <h2 className="text-2xl font-bold mb-6">Why Choose Us</h2>
         <div className="md:grid md:grid-cols-3 md:gap-4 md:grid-rows-2">
           <div className="bg-[#146278] space-y-3 rounded-2xl p-5 mb-5">
-            {/* <Hand size={42} className="text-teal-200 mb-3" /> */}
+            {/* <Hand size={42} class Name="text-teal-200 mb-3" /> */}
             <div className="border-1 flex items-center justify-center p-4 flex items-center bg-[#004E64] border-[#328096] w-[100px] flex items-center justify-center h-[100px] rounded-lg">
               <img src={df} alt="" className="" />
             </div>
@@ -407,14 +436,14 @@ export default function Main() {
         </div>
       </div>
 
-      <div className="w-full my-18 mx-auto bg-[#F1FAFF] p-4 font-sans">
+      <div className="w-full my-18 mx-auto bg-[#F1FAFF] min-[1024px]:py-12 p-4 font-sans">
         <div className="flex justify-between items-center mb-4">
           <div className="md:ml-18">
             <h2 className="text-[20px] font-semibold m-0">Customer Reviews</h2>
             <p className="text-gray-600">See what our client’s are saying</p>
           </div>
 
-          <button className="w-11 md:!w-[180px] md:space-x-2 flex items-center whitespace-nowrap h-11 rounded-xl bg-[#00B7D4] text-white flex justify-center items-center">
+          <button className="w-11 md:!w-[180px] !text-black md:space-x-2 flex items-center whitespace-nowrap h-11 rounded-xl text-white bg-[#00B7D4] text-white flex justify-center items-center">
             <span className="hidden md:!block">See all reviews</span>
             <i className="fa fa-angle-right"></i>
           </button>
@@ -423,8 +452,9 @@ export default function Main() {
         <div className="flex gap-3 md:mt-8 overflow-x-auto pb-3 hide-scrollbar">
           {reviews.map((review) => (
             <div
+              id="er"
               key={review.id}
-              className="min-w-[148px] md:!w-[200px] md:!space-x-6 bg-white rounded-xl p-3 shadow-md flex-shrink-0"
+              className="min-w-[148px] min-[1024px]:min-w-[270px] md:!w-[200px] md:!space-x-6 bg-white rounded-xl p-3 shadow-md flex-shrink-0 min-[1366px]:!w-[900px]"
             >
               <div className="flex items-center gap-2">
                 <img

@@ -55,7 +55,7 @@ export default function Carousel() {
             scroll-smooth 
             no-scrollbar 
             pb-4 
-            px-3
+            px-3 mx-auto
           "
             style={{ width: "344px" }}
           >

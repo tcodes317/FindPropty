@@ -1,0 +1,9 @@
+@media (min-width: 1280px) {
+  #er {
+  }
+}
+@media (min-width: 1366px) {
+  #er {
+    width: 1400px !important;
+  }
+}
