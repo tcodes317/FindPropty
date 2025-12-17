@@ -55,9 +55,8 @@ export default function Carousel() {
             scroll-smooth 
             no-scrollbar 
             pb-4 
-            px-3 mx-auto
+            px-3 mx-auto min-[344px]:w-[344px] min-[768px]:!w-full
           "
-            style={{ width: "344px" }}
           >
             {properties.map((p, index) => (
               <div
